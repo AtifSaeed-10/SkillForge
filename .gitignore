@@ -1,12 +1,24 @@
-*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+*.env
+
+# IDE
+.idea/
+.vscode/
+
+# Android
 .gradle/
-/local.properties
-/.idea/
+**/build/
+local.properties
+
+# OS
 .DS_Store
-/build/
-/captures/
-.externalNativeBuild/
-.cxx/
-app/build/
-*.apk
-*.aab
+Thumbs.db

@@ -1,0 +1,899 @@
+# SkillForge — Complete Project Context & Development Brief
+
+## 1. Project Overview
+
+**Project Name:** SkillForge
+
+**Project Type:** Android-based personalized career roadmap and skill development platform.
+
+**Primary Purpose:** Help students and aspiring developers identify their desired career, understand the skills required to achieve it, follow a structured learning roadmap, track their progress, and build practical evidence of their skills.
+
+SkillForge is designed to solve a common problem among Computer Science students and self-learners: they often know what career they want to pursue, such as AI Engineer, Machine Learning Engineer, Data Scientist, Web Developer, or Android Developer, but they do not know exactly what to learn, in what order, which skills are prerequisites, or how to measure their progress.
+
+SkillForge converts a career goal into a structured, interactive, visual learning roadmap.
+
+Its central feature is an **interactive skill tree** that visually grows and changes as users learn and complete skills.
+
+The application should be practical, educational, visually appealing, technically sound, and genuinely useful rather than just another basic CRUD application.
+
+---
+
+## 2. Project Vision
+
+The central idea behind SkillForge is:
+
+"Turn your career goal into a structured learning journey, and watch your skills grow as you progress."
+
+A student should be able to:
+
+1. Register and create an account.
+2. Select the career they want to pursue.
+3. Identify their current experience level.
+4. Receive a structured career roadmap.
+5. Explore the roadmap through an interactive skill tree.
+6. Understand individual skills and their prerequisites.
+7. Access useful learning resources.
+8. Mark skills as started or completed.
+9. See their roadmap visually grow as they make progress.
+10. Track their development over time.
+11. Eventually build projects and evidence demonstrating their abilities.
+
+The long-term goal is to make SkillForge a personal career development platform for students and aspiring professionals.
+
+---
+
+## 3. Initial Target Audience
+
+The initial target audience is:
+
+- Computer Science students.
+- Software Engineering students.
+- Artificial Intelligence students.
+- University students interested in technology careers.
+- Beginners learning programming and technology independently.
+
+The initial scope will focus on Computer Science and technology-related careers.
+
+In the future, SkillForge may expand to other academic and professional fields.
+
+---
+
+## 4. Technology Stack
+
+The project will use the following technologies.
+
+### Android Application — Frontend
+
+- Java
+- XML layouts
+- Android Studio
+- Android SDK
+- Retrofit for API communication
+- Gson for JSON serialization/deserialization
+- RecyclerView for displaying lists and expandable content
+- Material Design components for UI
+- SharedPreferences or appropriate secure storage for authentication tokens
+
+The Android application will handle:
+
+- User interface and navigation.
+- Registration and login screens.
+- Career selection.
+- Skill tree visualization.
+- Skill details.
+- Learning resources.
+- User progress interactions.
+- Goals, projects, and analytics screens.
+
+The application must be developed in Java and XML, not Kotlin or Jetpack Compose.
+
+### Backend
+
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- JWT authentication
+- REST APIs
+
+FastAPI will handle:
+
+- Authentication and authorization.
+- Career and roadmap retrieval.
+- Roadmap personalization.
+- Skill and prerequisite logic.
+- User progress management.
+- Progress calculations.
+- Weekly goals and study sessions.
+- Project tracking.
+- External API integrations.
+- Intelligent recommendations in future phases.
+
+### Database
+
+- PostgreSQL
+
+PostgreSQL will store:
+
+- User accounts.
+- Career paths.
+- Roadmaps.
+- Roadmap nodes and skills.
+- Skill dependencies.
+- User-selected roadmaps.
+- Individual skill progress.
+- Learning resources.
+- Weekly goals.
+- Study sessions.
+- Projects.
+- Assessments and achievements.
+- Other relevant application data.
+
+### Development Tools
+
+- Android Studio
+- Visual Studio Code or PyCharm
+- PostgreSQL
+- pgAdmin
+- Git and GitHub
+- Swagger UI / FastAPI OpenAPI documentation
+- Postman when necessary
+
+---
+
+## 5. Main Application Concept: Interactive Skill Tree
+
+The interactive skill tree is the defining feature of SkillForge.
+
+For example, suppose a student selects:
+
+**Career Goal: Junior AI Engineer**
+
+The application provides a roadmap containing major branches such as:
+
+1. Programming Foundations
+2. Mathematics and Statistics
+3. Data Science
+4. Machine Learning
+5. Deep Learning
+6. LLMs and Generative AI
+7. Agentic AI
+8. Backend Development and APIs
+9. MLOps and Deployment
+10. Practical Projects and Portfolio
+
+Each major branch contains smaller topics and subtopics.
+
+Example:
+
+Machine Learning
+- Introduction to Machine Learning
+- Supervised Learning
+  - Linear Regression
+  - Logistic Regression
+  - Decision Trees
+  - Random Forest
+- Unsupervised Learning
+  - K-Means Clustering
+  - Hierarchical Clustering
+- Model Evaluation
+  - Accuracy
+  - Precision and Recall
+  - F1 Score
+  - Confusion Matrix
+- Practical ML Projects
+
+Users can expand a branch to explore its child nodes and tap an individual node to view its details.
+
+### Visual Progress States
+
+Every skill node should have a progress state:
+
+- Not Started
+- In Progress
+- Completed
+- Locked / Prerequisites Incomplete
+
+Suggested visual representation:
+
+- Grey: Not started.
+- Blue: In progress.
+- Green: Completed.
+- Muted or disabled appearance: Locked.
+
+The exact colours and UI design can be refined during development.
+
+### Tree Growth Logic
+
+The skill tree should visually reflect actual user progress.
+
+For example:
+
+- When a user starts learning Python, the Python node becomes blue.
+- When the user completes Python fundamentals, the relevant node becomes green.
+- When all required child topics are completed, their parent branch can automatically become complete.
+- As more branches are completed, the overall career roadmap becomes progressively filled.
+
+The backend should calculate progress based on actual skill states rather than accepting arbitrary progress percentages from the Android client.
+
+A topic being marked completed does not necessarily mean the student has mastered it. Future phases can introduce assessments and practical evidence to improve confidence in skill completion.
+
+### Skill Dependencies
+
+Not every skill must be learned in a strictly linear order.
+
+Some skills can be learned independently, while others require prerequisites.
+
+For example:
+
+- Python fundamentals should precede many Python-based ML topics.
+- Basic statistics and mathematics should precede more advanced ML concepts.
+- Basic ML concepts should precede advanced deep learning topics.
+
+The system should support explicit prerequisite relationships.
+
+A user should be able to understand why a topic is locked and which prerequisite skills need to be completed first.
+
+---
+
+# 6. Development Roadmap and Feature Phases
+
+The project will be developed in three major phases.
+
+## PHASE 1 — ESSENTIAL: Core SkillForge
+
+This is the initial semester-project scope.
+
+The priority is to build a complete, working application with reliable backend and database integration.
+
+### 1. Registration and Login
+
+- User registration.
+- User login.
+- Password hashing.
+- JWT-based authentication.
+- Secure access to user-specific information.
+- Persistent authentication where appropriate.
+
+### 2. Career Selection
+
+Users can select their desired career path.
+
+Initial career paths may include:
+
+- AI Engineer.
+- Machine Learning Engineer.
+- Data Scientist.
+- Data Analyst.
+- Web Developer.
+- Backend Developer.
+- Android Developer.
+- Full-Stack Developer.
+
+The initial selection should remain manageable, with approximately five or six well-developed roadmaps.
+
+### 3. Experience-Level Selection
+
+During onboarding, users select their current level:
+
+- Beginner.
+- Intermediate.
+
+This information will eventually help personalize the starting point.
+
+### 4. Prebuilt Computer Science Roadmaps
+
+SkillForge will initially use curated, internally maintained roadmaps.
+
+Each roadmap will contain:
+
+- Career information.
+- Major skill branches.
+- Topics and subtopics.
+- Parent-child relationships.
+- Prerequisite relationships.
+- Recommended learning order.
+- Relevant learning resources.
+
+Roadmaps should be educationally meaningful and realistic.
+
+The initial roadmaps should be created and maintained by the SkillForge project rather than blindly importing third-party roadmap content.
+
+### 5. Expandable Skill Tree
+
+Users can:
+
+- View major branches.
+- Expand and collapse branches.
+- Explore subtopics.
+- Open individual skill nodes.
+- See completion states.
+- Understand prerequisite relationships.
+
+The initial implementation can use expandable Android components such as RecyclerView and nested lists.
+
+A more advanced visual graph with connected nodes, zooming, panning, and animated progress can be developed later if time permits.
+
+### 6. Skill Details and Learning Resources
+
+When a user taps a skill, a detailed screen should display:
+
+- Skill name.
+- Description.
+- Why the skill matters for the selected career.
+- Topics to learn.
+- Prerequisites.
+- Recommended learning resources.
+- Practical exercises or suggested projects.
+- Current progress state.
+
+Resources may include documentation, educational websites, YouTube videos, courses, and other useful references.
+
+### 7. Mark Skills as Started or Completed
+
+Users should be able to update their learning progress.
+
+The system must persist these changes in PostgreSQL.
+
+Progress must be associated with the individual user and their selected roadmap.
+
+### 8. Automatic Progress Calculation
+
+The backend should calculate:
+
+- Individual skill progress.
+- Sub-branch progress.
+- Major branch progress.
+- Overall roadmap progress.
+
+The calculation should be based on required roadmap nodes and their completion states.
+
+Optional topics should not unfairly prevent completion of a required branch.
+
+### 9. PostgreSQL Integration
+
+All important user activity must be persisted.
+
+The application should retrieve the user's roadmap and progress from the backend rather than relying on hardcoded frontend data.
+
+**Phase 1 completion criterion:** A student can register, select a career, receive a roadmap, explore its skill tree, open skill details, update progress, and see their changes persist after logging out and logging back in.
+
+---
+
+## PHASE 2 — STRONG ADDITIONS: Personal Development
+
+After Phase 1 is stable, the application will become more personalized.
+
+### 1. Personalized Starting Point
+
+The application should identify what a student already knows.
+
+For example, a student who already knows Python and SQL should not have to start from the absolute beginning.
+
+The application can ask users to identify existing skills and optionally complete a basic assessment.
+
+It can then recommend an appropriate starting point.
+
+### 2. Prerequisite Checking
+
+The application should identify missing prerequisites.
+
+Example:
+
+A user wants to start Deep Learning but has not completed basic Python, mathematics, or introductory ML topics.
+
+SkillForge should identify those gaps and recommend an appropriate learning sequence.
+
+### 3. Weekly Goals
+
+Users can:
+
+- Set weekly learning targets.
+- Select skills to work on.
+- Set a weekly study-hour target.
+- Monitor weekly completion.
+- Review unfinished goals.
+
+### 4. Study Sessions
+
+Users can record learning sessions.
+
+Information may include:
+
+- Skill being studied.
+- Date.
+- Duration.
+- Learning activity.
+- Notes.
+- Session outcome.
+
+These records can contribute to progress analytics.
+
+### 5. Project Tracker
+
+Learning should involve practical implementation.
+
+Users can add projects related to their roadmap.
+
+Example for an AI Engineer:
+
+- Python automation project.
+- Data analysis project.
+- Machine learning prediction project.
+- Deep learning image classifier.
+- RAG application.
+- Agentic AI application.
+- Deployed ML application.
+
+Project information may include:
+
+- Project title.
+- Description.
+- Related skills.
+- GitHub repository URL.
+- Project status.
+- Completion date.
+
+### 6. Progress Analytics
+
+Display meaningful progress information:
+
+- Overall roadmap completion.
+- Completed skills by category.
+- Weekly study hours.
+- Learning activity history.
+- Project completion.
+- Current learning streak.
+- Progress over time.
+- Remaining core skills.
+
+Analytics should reflect real stored activity rather than fabricated numbers.
+
+---
+
+## PHASE 3 — ADVANCED: Intelligent SkillForge
+
+This phase will introduce intelligent and more advanced capabilities.
+
+### 1. AI-Generated Roadmap Suggestions
+
+An AI component can help suggest additional skills, topics, learning sequences, or specializations based on a student's career goal and current knowledge.
+
+AI-generated suggestions should be reviewed against the curated SkillForge roadmap structure before becoming part of a student's official roadmap.
+
+### 2. Adaptive Learning Recommendations
+
+The application can recommend what the student should learn next based on:
+
+- Current progress.
+- Missing prerequisites.
+- Selected career.
+- Existing knowledge.
+- Learning history.
+- Available study time.
+- Uncompleted goals.
+
+### 3. Skill Assessments
+
+Introduce quizzes, practical tasks, and skill assessments.
+
+These can help distinguish between:
+
+- A skill the student has simply marked complete.
+- A skill the student can demonstrate through an assessment.
+
+Assessment results can contribute to confidence in skill proficiency.
+
+### 4. Career-Path Comparison
+
+Allow users to compare career paths.
+
+Example:
+
+AI Engineer vs. Machine Learning Engineer.
+
+The application can show:
+
+- Shared skills.
+- Unique skills.
+- Additional requirements.
+- Existing skills that transfer.
+- Estimated additional learning effort.
+
+### 5. GitHub Integration
+
+Integrate with the GitHub API to allow users to:
+
+- Connect their GitHub account.
+- View repositories.
+- Link repositories to skills.
+- Associate practical projects with roadmap topics.
+- Display portfolio evidence.
+
+GitHub activity should not automatically be treated as proof of proficiency.
+
+### 6. Additional Future Possibilities
+
+Other possible advanced features include:
+
+- AI learning assistant.
+- Personalized project recommendations.
+- Skill-gap analysis.
+- Career readiness dashboard.
+- Resume and portfolio assistance.
+- Learning resource recommendations.
+- Smart revision reminders.
+- Achievement system.
+- Community learning challenges.
+- Career roadmap version updates.
+- Progress export and shareable profiles.
+
+These features are future possibilities, not requirements for the initial version.
+
+---
+
+# 7. Suggested Initial Career Roadmaps
+
+The first release should focus on a small number of well-designed roadmaps.
+
+Possible initial paths:
+
+### AI Engineer
+
+- Python.
+- Programming foundations.
+- Mathematics.
+- Statistics.
+- Data analysis.
+- Machine learning.
+- Deep learning.
+- NLP.
+- LLMs.
+- RAG.
+- Agentic AI.
+- APIs and backend.
+- MLOps.
+- Deployment.
+- Practical AI projects.
+
+### Machine Learning Engineer
+
+- Python.
+- Mathematics.
+- Statistics.
+- Data preprocessing.
+- Machine learning algorithms.
+- Model evaluation.
+- Deep learning.
+- Model deployment.
+- MLOps.
+- Monitoring.
+- Practical projects.
+
+### Data Scientist
+
+- Python.
+- Statistics.
+- Probability.
+- SQL.
+- Data analysis.
+- Data visualization.
+- Machine learning.
+- Experimentation.
+- Communication.
+- Practical projects.
+
+### Data Analyst
+
+- Excel.
+- SQL.
+- Statistics.
+- Python.
+- Data cleaning.
+- Data visualization.
+- Power BI.
+- Reporting.
+- Business analytics.
+
+### Web Developer
+
+- HTML.
+- CSS.
+- JavaScript.
+- Frontend development.
+- Backend development.
+- Databases.
+- APIs.
+- Authentication.
+- Deployment.
+- Projects.
+
+### Android Developer
+
+- Java or Kotlin.
+- Object-oriented programming.
+- Android fundamentals.
+- Activities and intents.
+- XML layouts.
+- RecyclerView.
+- REST API integration.
+- Local storage.
+- Databases.
+- App architecture.
+- Testing and deployment.
+
+These are initial roadmap outlines, not final authoritative curricula. Their structure, depth, dependencies, and recommended resources must be carefully designed.
+
+---
+
+# 8. Suggested Backend Architecture
+
+The backend should be modular and maintainable.
+
+Possible structure:
+
+backend/
+- app/
+  - main.py
+  - database.py
+  - models/
+  - schemas/
+  - routers/
+    - auth.py
+    - users.py
+    - careers.py
+    - roadmaps.py
+    - progress.py
+    - resources.py
+    - goals.py
+    - sessions.py
+    - projects.py
+  - services/
+    - roadmap_service.py
+    - progress_service.py
+    - prerequisite_service.py
+    - recommendation_service.py
+  - core/
+    - security.py
+    - config.py
+- tests/
+- requirements.txt
+
+The structure can evolve as the project grows.
+
+Suggested REST API groups:
+
+Authentication:
+- POST /auth/register
+- POST /auth/login
+- GET /auth/me
+
+Careers:
+- GET /careers
+- GET /careers/{career_id}
+
+Roadmaps:
+- GET /roadmaps
+- GET /roadmaps/{roadmap_id}
+- GET /roadmaps/{roadmap_id}/tree
+- GET /nodes/{node_id}
+
+User Roadmaps:
+- POST /user-roadmaps
+- GET /user-roadmaps
+- GET /user-roadmaps/{id}
+
+Progress:
+- GET /progress/{user_roadmap_id}
+- PATCH /progress/nodes/{node_id}
+- GET /progress/{user_roadmap_id}/summary
+
+Additional Phase 2 and Phase 3 endpoints can be added later.
+
+The backend must validate user permissions and ensure users can only modify their own progress.
+
+---
+
+# 9. Suggested PostgreSQL Database Design
+
+Initial entities may include:
+
+1. users
+2. career_paths
+3. roadmaps
+4. roadmap_nodes
+5. node_dependencies
+6. user_roadmaps
+7. user_node_progress
+8. learning_resources
+9. weekly_goals
+10. learning_sessions
+11. user_projects
+12. assessments
+13. assessment_attempts
+14. achievements
+15. user_achievements
+
+Not every table needs to be implemented in Phase 1.
+
+### Important Database Concepts
+
+- A career path can have multiple roadmap versions.
+- A roadmap contains multiple nodes.
+- Nodes can have parent-child relationships.
+- Nodes can have prerequisite relationships with other nodes.
+- A user can select one or more career roadmaps.
+- Each user has separate progress records for their selected roadmaps.
+- A user can have multiple learning sessions and projects.
+- Progress must remain persistent across application sessions.
+
+The roadmap structure should support future updates without destroying users' historical progress.
+
+Use appropriate foreign keys, constraints, indexes, and transactions.
+
+---
+
+# 10. External APIs and Third-Party Resources
+
+Potential integrations include:
+
+### roadmap.sh
+
+Use as a research reference for understanding common developer roadmap structures.
+
+Do not assume it offers a public API or that its roadmap content can be redistributed. Verify API availability and licensing before integrating or reproducing any third-party content.
+
+### YouTube Data API
+
+Potentially useful for retrieving educational videos and learning resources.
+
+### GitHub API
+
+Useful for repository integration and project portfolio features.
+
+### Other Possible Sources
+
+- Official technology documentation.
+- Educational resource providers.
+- Public learning APIs.
+- Wikipedia/MediaWiki for supplementary explanations where appropriate.
+
+External API integration should happen through FastAPI, not directly from Android whenever credentials or validation are involved.
+
+Cache appropriate data and respect rate limits, licensing, and API terms.
+
+The initial application should remain functional even if an external service becomes unavailable.
+
+---
+
+# 11. Important Technical and Product Requirements
+
+These rules should guide all development decisions.
+
+1. Build a genuinely functional application, not just a UI prototype.
+2. Do not create demo-only functionality and present it as fully implemented.
+3. Important data must persist in PostgreSQL.
+4. Android must communicate with FastAPI through real REST API calls.
+5. The backend should own business logic and progress calculations.
+6. Validate all incoming data through Pydantic schemas.
+7. Use proper authentication and authorization.
+8. Store passwords using secure password hashing.
+9. Do not hardcode user-specific progress in Android.
+10. Avoid unnecessary complexity and excessive dependencies.
+11. Keep the architecture modular and understandable.
+12. Make the UI modern, clean, minimal, and student-friendly.
+13. Prioritize functionality and correctness before advanced visual effects.
+14. Test API endpoints and actual Android workflows.
+15. Keep the project under Git version control and commit working milestones.
+16. Avoid implementing future-phase features before Phase 1 is stable.
+17. Ensure roadmaps have meaningful skill hierarchies and dependencies.
+18. Never treat simply watching a video or ticking a checkbox as guaranteed proof of professional competence.
+
+---
+
+# 12. UI/UX Direction
+
+The application should have a polished and modern educational-product design.
+
+Desired qualities:
+
+- Clean and minimal interface.
+- Modern Material Design.
+- Consistent typography.
+- Attractive cards and progress indicators.
+- Clear visual distinction between skill states.
+- Easy navigation.
+- Readable skill trees.
+- Smooth expand/collapse interactions.
+- Useful dashboards.
+- Good performance on ordinary Android devices.
+
+The skill tree should receive the most design attention because it is SkillForge's signature feature.
+
+The application should not feel like a generic university management system or a basic task manager.
+
+---
+
+# 13. Expected Final Deliverable
+
+The final project should demonstrate a complete full-stack Android application.
+
+A student should be able to:
+
+1. Install and open SkillForge.
+2. Create an account.
+3. Log in securely.
+4. Select a desired technology career.
+5. Select their experience level.
+6. Access the appropriate prebuilt roadmap.
+7. Navigate its expandable skill tree.
+8. View individual skills and resources.
+9. Mark skills as started or completed.
+10. See the skill tree update visually.
+11. View automatically calculated progress.
+12. Close the application and reopen it without losing progress.
+
+Phase 2 and Phase 3 will extend this into a personalized career development platform.
+
+---
+
+# 14. How AI Assistants Should Help With This Project
+
+When assisting with SkillForge development:
+
+- First understand the current project structure and existing code.
+- Do not assume that a feature is implemented simply because it is described here.
+- Inspect existing files before suggesting changes.
+- Avoid rewriting working code unnecessarily.
+- Explain architecture and technical decisions before implementation.
+- Work incrementally, one feature at a time.
+- Prefer understandable code suitable for a Computer Science undergraduate.
+- Explain how Android Java/XML, Retrofit, FastAPI, SQLAlchemy, and PostgreSQL interact.
+- Provide complete file paths when suggesting code changes.
+- Identify required database migrations and API changes.
+- Include appropriate error handling and validation.
+- Test backend endpoints and Android integration.
+- Do not claim that tests passed without actually running or verifying them.
+- Keep the implementation aligned with the current development phase.
+- Ask before making major architectural changes.
+- Prioritize real functionality over merely making the application look complete.
+
+When starting a new development task, first establish which phase and feature are being implemented and inspect the current repository state.
+
+---
+
+# 15. Current Project Status
+
+**Project concept:** Defined.
+
+**Project name:** SkillForge.
+
+**Technology stack:** Selected.
+
+**Target audience:** Initially Computer Science and technology students.
+
+**Main differentiator:** Interactive, expandable, progress-driven career skill tree.
+
+**Development strategy:** Three phases — Core SkillForge, Personal Development, and Intelligent SkillForge.
+
+**Current implementation status:** Project planning and requirements definition. No implementation should be assumed complete until verified in the actual repository.
+
+**Immediate next objective:** Finalize the Phase 1 requirements, define the detailed career roadmap structure, design the database schema, establish the backend architecture, and then develop the Android application incrementally.
+
+---
+
+## Final Product Philosophy
+
+SkillForge should not merely tell students to learn Python, Machine Learning, Web Development, or Artificial Intelligence.
+
+It should help them understand:
+
+- What they need to learn.
+- Why they need to learn it.
+- What they should learn first.
+- What depends on what.
+- Where they currently stand.
+- What they should do next.
+- How they can demonstrate what they have learned.
+
+**SkillForge — Build your skills. Grow your path.**

@@ -1,0 +1,30 @@
+Phase 1 — Essential
+Core SkillForge
+- Registration and login
+- Career selection
+- Beginner/intermediate level selection
+- Prebuilt CS roadmaps
+- Expandable skill tree
+- Node details and resources
+- Mark started/completed
+- Automatic progress calculation
+- Save progress in PostgreSQL
+
+
+Phase 2 — Strong additions
+Personal development
+- Personalized starting point
+- Prerequisite checking
+- Weekly goals
+- Study sessions
+- Project tracker
+- Progress analytics
+
+
+Phase 3 — Advanced
+Intelligent SkillForge
+- AI-generated roadmap suggestions
+- Adaptive learning recommendations
+- Skill assessments
+- Career-path comparison
+- GitHub integration
