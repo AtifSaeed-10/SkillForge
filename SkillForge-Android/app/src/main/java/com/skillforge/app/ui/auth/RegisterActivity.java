@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.skillforge.app.R;
 import com.skillforge.app.data.AuthRepository;
-import com.skillforge.app.data.LocalAuthRepository;
+import com.skillforge.app.data.RemoteAuthRepository;
 import com.skillforge.app.data.User;
 import com.skillforge.app.databinding.ActivityRegisterBinding;
 import com.skillforge.app.util.UiUtils;
@@ -29,7 +29,7 @@ public class RegisterActivity extends AppCompatActivity {
         binding = ActivityRegisterBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        authRepository = new LocalAuthRepository(this);
+        authRepository = new RemoteAuthRepository(this);
 
         binding.toolbar.setNavigationOnClickListener(v -> finish());
         binding.loginButton.setOnClickListener(v -> finish());
@@ -82,31 +82,26 @@ public class RegisterActivity extends AppCompatActivity {
 
         UiUtils.hideKeyboard(this);
         setLoading(true);
-        binding.getRoot().postDelayed(() -> {
-            if (isFinishing() || isDestroyed()) {
-                return;
+        authRepository.register(name, email, password, new AuthRepository.Callback<User>() {
+            @Override
+            public void onSuccess(User user) {
+                setLoading(false);
+                Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
+                intent.putExtra(LoginActivity.EXTRA_PREFILL_EMAIL, user.getEmail());
+                intent.putExtra(LoginActivity.EXTRA_MESSAGE,
+                        getString(R.string.message_account_created));
+                // Return to a fresh Login screen (removes Login + Register from the stack)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                finish();
             }
-            authRepository.register(name, email, password, new AuthRepository.Callback<User>() {
-                @Override
-                public void onSuccess(User user) {
-                    setLoading(false);
-                    Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
-                    intent.putExtra(LoginActivity.EXTRA_PREFILL_EMAIL, user.getEmail());
-                    intent.putExtra(LoginActivity.EXTRA_MESSAGE,
-                            getString(R.string.message_account_created));
-                    // Return to a fresh Login screen (removes Login + Register from the stack)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(intent);
-                    finish();
-                }
 
-                @Override
-                public void onError(String message) {
-                    setLoading(false);
-                    binding.emailLayout.setError(message);
-                }
-            });
-        }, SIMULATED_DELAY_MS);
+            @Override
+            public void onError(String message) {
+                setLoading(false);
+                binding.emailLayout.setError(message);
+            }
+        });
     }
 
     private void setLoading(boolean loading) {

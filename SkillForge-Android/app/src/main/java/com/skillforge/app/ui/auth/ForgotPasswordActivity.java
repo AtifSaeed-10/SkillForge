@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.skillforge.app.R;
 import com.skillforge.app.data.AuthRepository;
-import com.skillforge.app.data.LocalAuthRepository;
+import com.skillforge.app.data.RemoteAuthRepository;
 import com.skillforge.app.databinding.ActivityForgotPasswordBinding;
 import com.skillforge.app.util.UiUtils;
 import com.skillforge.app.util.Validators;
@@ -33,7 +33,7 @@ public class ForgotPasswordActivity extends AppCompatActivity {
         binding = ActivityForgotPasswordBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        authRepository = new LocalAuthRepository(this);
+        authRepository = new RemoteAuthRepository(this);
 
         binding.toolbar.setNavigationOnClickListener(v -> finish());
         binding.backToLoginButton.setOnClickListener(v -> finish());
@@ -60,28 +60,23 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         UiUtils.hideKeyboard(this);
         setLoading(true);
-        binding.getRoot().postDelayed(() -> {
-            if (isFinishing() || isDestroyed()) {
-                return;
+        authRepository.emailExists(email, new AuthRepository.Callback<Boolean>() {
+            @Override
+            public void onSuccess(Boolean exists) {
+                setLoading(false);
+                if (exists) {
+                    showResetLinkDialog(email);
+                } else {
+                    binding.emailLayout.setError(getString(R.string.error_email_not_found));
+                }
             }
-            authRepository.emailExists(email, new AuthRepository.Callback<Boolean>() {
-                @Override
-                public void onSuccess(Boolean exists) {
-                    setLoading(false);
-                    if (exists) {
-                        showResetLinkDialog(email);
-                    } else {
-                        binding.emailLayout.setError(getString(R.string.error_email_not_found));
-                    }
-                }
 
-                @Override
-                public void onError(String message) {
-                    setLoading(false);
-                    binding.emailLayout.setError(message);
-                }
-            });
-        }, SIMULATED_DELAY_MS);
+            @Override
+            public void onError(String message) {
+                setLoading(false);
+                binding.emailLayout.setError(message);
+            }
+        });
     }
 
     private void showResetLinkDialog(final String email) {

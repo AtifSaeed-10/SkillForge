@@ -13,6 +13,9 @@ import com.skillforge.app.data.SessionManager;
 import com.skillforge.app.data.User;
 import com.skillforge.app.databinding.ActivityDashboardBinding;
 import com.skillforge.app.ui.auth.LoginActivity;
+import com.skillforge.app.ui.career.CareersActivity;
+import com.skillforge.app.ui.goals.WeeklyGoalsActivity;
+import com.skillforge.app.ui.progress.ProgressActivity;
 
 import java.util.Calendar;
 
@@ -47,11 +50,16 @@ public class DashboardActivity extends AppCompatActivity {
 
         // Phase 1 modules: screens are built feature by feature, so for now each card
         // gives feedback instead of pretending to be finished.
-        setupModule(binding.cardCareer, R.string.module_career);
-        setupModule(binding.cardTree, R.string.module_tree);
-        setupModule(binding.cardResources, R.string.module_resources);
-        setupModule(binding.cardProgress, R.string.module_progress);
-        setupModule(binding.cardGoals, R.string.module_goals);
+        binding.cardCareer.setOnClickListener(v ->
+                startActivity(new Intent(this, CareersActivity.class)));
+        binding.cardTree.setOnClickListener(v ->
+                startActivity(new Intent(this, CareersActivity.class)));
+        binding.cardResources.setOnClickListener(v ->
+                startActivity(new Intent(this, CareersActivity.class)));
+        binding.cardProgress.setOnClickListener(v ->
+                startActivity(new Intent(this, ProgressActivity.class)));
+        binding.cardGoals.setOnClickListener(v ->
+                startActivity(new Intent(this, WeeklyGoalsActivity.class)));
         setupModule(binding.cardProjects, R.string.module_projects);
     }
 

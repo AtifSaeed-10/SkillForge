@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.skillforge.app.R;
 import com.skillforge.app.data.AuthRepository;
-import com.skillforge.app.data.LocalAuthRepository;
+import com.skillforge.app.data.RemoteAuthRepository;
 import com.skillforge.app.databinding.ActivityResetPasswordBinding;
 import com.skillforge.app.util.UiUtils;
 import com.skillforge.app.util.Validators;
@@ -38,7 +38,7 @@ public class ResetPasswordActivity extends AppCompatActivity {
             return;
         }
 
-        authRepository = new LocalAuthRepository(this);
+        authRepository = new RemoteAuthRepository(this);
         binding.subtitleText.setText(getString(R.string.reset_subtitle, email));
         binding.toolbar.setNavigationOnClickListener(v -> finish());
 
@@ -76,30 +76,25 @@ public class ResetPasswordActivity extends AppCompatActivity {
 
         UiUtils.hideKeyboard(this);
         setLoading(true);
-        binding.getRoot().postDelayed(() -> {
-            if (isFinishing() || isDestroyed()) {
-                return;
+        authRepository.resetPassword(email, newPassword, new AuthRepository.Callback<Boolean>() {
+            @Override
+            public void onSuccess(Boolean result) {
+                setLoading(false);
+                Intent intent = new Intent(ResetPasswordActivity.this, LoginActivity.class);
+                intent.putExtra(LoginActivity.EXTRA_PREFILL_EMAIL, email);
+                intent.putExtra(LoginActivity.EXTRA_MESSAGE,
+                        getString(R.string.message_password_updated));
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                finish();
             }
-            authRepository.resetPassword(email, newPassword, new AuthRepository.Callback<Boolean>() {
-                @Override
-                public void onSuccess(Boolean result) {
-                    setLoading(false);
-                    Intent intent = new Intent(ResetPasswordActivity.this, LoginActivity.class);
-                    intent.putExtra(LoginActivity.EXTRA_PREFILL_EMAIL, email);
-                    intent.putExtra(LoginActivity.EXTRA_MESSAGE,
-                            getString(R.string.message_password_updated));
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(intent);
-                    finish();
-                }
 
-                @Override
-                public void onError(String message) {
-                    setLoading(false);
-                    binding.newPasswordLayout.setError(message);
-                }
-            });
-        }, SIMULATED_DELAY_MS);
+            @Override
+            public void onError(String message) {
+                setLoading(false);
+                binding.newPasswordLayout.setError(message);
+            }
+        });
     }
 
     private void setLoading(boolean loading) {

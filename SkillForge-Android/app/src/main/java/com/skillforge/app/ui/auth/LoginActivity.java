@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.skillforge.app.R;
 import com.skillforge.app.data.AuthRepository;
-import com.skillforge.app.data.LocalAuthRepository;
+import com.skillforge.app.data.RemoteAuthRepository;
 import com.skillforge.app.data.SessionManager;
 import com.skillforge.app.data.User;
 import com.skillforge.app.databinding.ActivityLoginBinding;
@@ -37,7 +37,7 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        authRepository = new LocalAuthRepository(this);
+        authRepository = new RemoteAuthRepository(this);
         sessionManager = new SessionManager(this);
 
         UiUtils.clearErrorOnType(binding.identifierLayout);
@@ -89,29 +89,23 @@ public class LoginActivity extends AppCompatActivity {
 
         UiUtils.hideKeyboard(this);
         setLoading(true);
-        binding.getRoot().postDelayed(() -> {
-            if (isFinishing() || isDestroyed()) {
-                return;
+        authRepository.login(identifier, password, new AuthRepository.Callback<User>() {
+            @Override
+            public void onSuccess(User user) {
+                setLoading(false);
+                Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+                // Clear the back stack so "Back" never returns to the login screen
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
             }
-            authRepository.login(identifier, password, new AuthRepository.Callback<User>() {
-                @Override
-                public void onSuccess(User user) {
-                    setLoading(false);
-                    sessionManager.saveSession(user);
-                    Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-                    // Clear the back stack so "Back" never returns to the login screen
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
-                    finish();
-                }
 
-                @Override
-                public void onError(String message) {
-                    setLoading(false);
-                    binding.passwordLayout.setError(message);
-                }
-            });
-        }, SIMULATED_DELAY_MS);
+            @Override
+            public void onError(String message) {
+                setLoading(false);
+                binding.passwordLayout.setError(message);
+            }
+        });
     }
 
     private void setLoading(boolean loading) {
