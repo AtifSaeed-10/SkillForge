@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">SkillForge</string>
+    <string name="tagline">Build your skills. Grow your path.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_app_logo">SkillForge logo</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_profile">Open profile</string>
+
+    <!-- Common actions -->
+    <string name="action_continue">Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_logout">Log out</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to continue your learning journey.</string>
+    <string name="hint_email_or_username">Email or username</string>
+    <string name="hint_password">Password</string>
+    <string name="action_login">Log in</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="login_no_account">New to SkillForge?</string>
+    <string name="action_register">Create account</string>
+    <string name="login_demo_hint">Demo account: student@skillforge.com / Skill@123</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">Start turning your career goal into a roadmap.</string>
+    <string name="hint_full_name">Full name</string>
+    <string name="hint_email">Email address</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="helper_password">At least 8 characters with upper-case, lower-case and a number</string>
+    <string name="action_create_account">Create account</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="action_login_short">Log in</string>
+
+    <!-- Forgot password -->
+    <string name="forgot_title">Forgot password?</string>
+    <string name="forgot_subtitle">Enter the email linked to your account and we will send you a reset link.</string>
+    <string name="action_send_reset">Send reset link</string>
+    <string name="action_back_to_login">Back to login</string>
+    <string name="dialog_reset_title">Reset link sent</string>
+    <string name="dialog_reset_message">A password reset link has been sent to %1$s.\n\nThis is a simulation, so tap Continue to open the link.</string>
+
+    <!-- Reset password -->
+    <string name="reset_title">Set a new password</string>
+    <string name="reset_subtitle">Choose a strong password for %1$s.</string>
+    <string name="hint_new_password">New password</string>
+    <string name="action_reset_password">Update password</string>
+
+    <!-- Messages -->
+    <string name="message_account_created">Account created. Please log in.</string>
+    <string name="message_password_updated">Password updated. Please log in.</string>
+
+    <!-- Dashboard -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="banner_title">Your career journey starts here</string>
+    <string name="banner_body">Pick a career, follow a roadmap and watch your skill tree grow.</string>
+    <string name="section_modules">Explore SkillForge</string>
+    <string name="module_coming_soon">%1$s is coming soon</string>
+
+    <string name="module_career">Career Roadmap</string>
+    <string name="module_career_desc">Choose your career path</string>
+    <string name="module_tree">Skill Tree</string>
+    <string name="module_tree_desc">Skills and prerequisites</string>
+    <string name="module_resources">Resources</string>
+    <string name="module_resources_desc">Docs, videos and courses</string>
+    <string name="module_progress">My Progress</string>
+    <string name="module_progress_desc">Track what you completed</string>
+    <string name="module_goals">Weekly Goals</string>
+    <string name="module_goals_desc">Plan your study week</string>
+    <string name="module_projects">Projects</string>
+    <string name="module_projects_desc">Build real evidence</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_label_username">Username</string>
+    <string name="profile_label_email">Email</string>
+    <string name="profile_label_account">Account type</string>
+    <string name="profile_account_value">Local demo account (simulated)</string>
+    <string name="profile_dark_mode">Dark mode</string>
+    <string name="profile_dark_mode_desc">Switch between light and dark theme</string>
+    <string name="dialog_logout_title">Log out?</string>
+    <string name="dialog_logout_message">You will need to log in again to continue.</string>
+
+    <!-- Validation errors -->
+    <string name="error_name_required">Please enter your full name</string>
+    <string name="error_name_invalid">Use letters only (2 to 50 characters)</string>
+    <string name="error_email_required">Please enter your email</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_identifier_required">Please enter your email or username</string>
+    <string name="error_username_invalid">Username must be at least 3 characters</string>
+    <string name="error_password_required">Please enter your password</string>
+    <string name="error_password_short">Password must be at least 8 characters</string>
+    <string name="error_password_long">Password must be at most 64 characters</string>
+    <string name="error_password_weak">Include upper-case, lower-case and a number</string>
+    <string name="error_confirm_required">Please confirm your password</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+
+    <!-- Auth errors -->
+    <string name="error_invalid_credentials">Incorrect email/username or password</string>
+    <string name="error_email_taken">An account with this email already exists</string>
+    <string name="error_email_not_found">No account found with this email</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+</resources>

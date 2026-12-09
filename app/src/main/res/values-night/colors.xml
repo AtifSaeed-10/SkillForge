@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ALTERNATIVE (night-mode) colours: same names, picked automatically when dark mode is on -->
+<resources>
+    <color name="sf_primary">#8B8CF8</color>
+    <color name="sf_on_primary">#12122B</color>
+    <color name="sf_primary_container">#312E81</color>
+    <color name="sf_on_primary_container">#E0E7FF</color>
+    <color name="sf_secondary">#FBBF24</color>
+    <color name="sf_on_secondary">#1F1300</color>
+
+    <color name="sf_background">#0F1220</color>
+    <color name="sf_surface">#1A1D2E</color>
+    <color name="sf_on_surface">#E5E7EB</color>
+    <color name="sf_on_surface_variant">#9CA3AF</color>
+    <color name="sf_outline">#3B4057</color>
+    <color name="sf_card_stroke">#2A2E45</color>
+    <color name="sf_error">#F87171</color>
+
+    <color name="sf_banner_start">#3730A3</color>
+    <color name="sf_banner_end">#6D28D9</color>
+
+    <color name="mod_career">#A5B4FC</color>
+    <color name="mod_career_bg">#33818CF8</color>
+    <color name="mod_tree">#4ADE80</color>
+    <color name="mod_tree_bg">#334ADE80</color>
+    <color name="mod_resources">#60A5FA</color>
+    <color name="mod_resources_bg">#3360A5FA</color>
+    <color name="mod_progress">#FB923C</color>
+    <color name="mod_progress_bg">#33FB923C</color>
+    <color name="mod_goals">#F472B6</color>
+    <color name="mod_goals_bg">#33F472B6</color>
+    <color name="mod_projects">#2DD4BF</color>
+    <color name="mod_projects_bg">#332DD4BF</color>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEFAULT (light) colour palette. Dark-mode overrides live in values-night/colors.xml -->
+<resources>
+    <color name="sf_primary">#4F46E5</color>
+    <color name="sf_on_primary">#FFFFFF</color>
+    <color name="sf_primary_container">#E0E7FF</color>
+    <color name="sf_on_primary_container">#1E1B4B</color>
+    <color name="sf_secondary">#F59E0B</color>
+    <color name="sf_on_secondary">#1F1300</color>
+
+    <color name="sf_background">#F6F7FB</color>
+    <color name="sf_surface">#FFFFFF</color>
+    <color name="sf_on_surface">#111827</color>
+    <color name="sf_on_surface_variant">#6B7280</color>
+    <color name="sf_outline">#D1D5DB</color>
+    <color name="sf_card_stroke">#E5E7EB</color>
+    <color name="sf_error">#DC2626</color>
+
+    <color name="sf_banner_start">#4F46E5</color>
+    <color name="sf_banner_end">#7C3AED</color>
+
+    <!-- Module accents (icon colour + soft tinted background) -->
+    <color name="mod_career">#4F46E5</color>
+    <color name="mod_career_bg">#1F4F46E5</color>
+    <color name="mod_tree">#16A34A</color>
+    <color name="mod_tree_bg">#1F16A34A</color>
+    <color name="mod_resources">#2563EB</color>
+    <color name="mod_resources_bg">#1F2563EB</color>
+    <color name="mod_progress">#EA580C</color>
+    <color name="mod_progress_bg">#1FEA580C</color>
+    <color name="mod_goals">#DB2777</color>
+    <color name="mod_goals_bg">#1FDB2777</color>
+    <color name="mod_projects">#0D9488</color>
+    <color name="mod_projects_bg">#1F0D9488</color>
+
+    <color name="ic_launcher_background">#4F46E5</color>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ALTERNATIVE dimensions for tablets (smallest width >= 600dp): roomier screens -->
+<resources>
+    <dimen name="screen_padding">64dp</dimen>
+    <dimen name="field_spacing">20dp</dimen>
+    <dimen name="card_radius">24dp</dimen>
+    <dimen name="avatar_size">52dp</dimen>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared theme attributes. Colours come from colors.xml (light) / values-night/colors.xml (dark). -->
+    <style name="Base.Theme.SkillForge" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sf_primary</item>
+        <item name="colorOnPrimary">@color/sf_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sf_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sf_on_primary_container</item>
+        <item name="colorSecondary">@color/sf_secondary</item>
+        <item name="colorOnSecondary">@color/sf_on_secondary</item>
+        <item name="colorSurface">@color/sf_surface</item>
+        <item name="colorOnSurface">@color/sf_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/sf_on_surface_variant</item>
+        <item name="colorOutline">@color/sf_outline</item>
+        <item name="colorError">@color/sf_error</item>
+        <item name="android:colorBackground">@color/sf_background</item>
+        <item name="android:statusBarColor">@color/sf_background</item>
+        <item name="textInputStyle">@style/Widget.SkillForge.TextInput</item>
+    </style>
+
+    <!-- Light mode: dark status-bar icons -->
+    <style name="Theme.SkillForge" parent="Base.Theme.SkillForge">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

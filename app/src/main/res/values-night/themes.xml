@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night mode: light status-bar icons -->
+    <style name="Theme.SkillForge" parent="Base.Theme.SkillForge">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
