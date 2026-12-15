@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:icon="@drawable/ic_logo_mark"
+            android:title="Dashboard Overview" />
+        <item
+            android:id="@+id/nav_careers"
+            android:icon="@drawable/ic_module_career"
+            android:title="Careers &amp; Roadmaps" />
+        <item
+            android:id="@+id/nav_progress"
+            android:icon="@drawable/ic_module_progress"
+            android:title="My Progress" />
+        <item
+            android:id="@+id/nav_weekly_goals"
+            android:icon="@drawable/ic_module_goals"
+            android:title="Weekly Goals" />
+        <item
+            android:id="@+id/nav_profile"
+            android:icon="@drawable/ic_person"
+            android:title="My Profile" />
+    </group>
+    <item android:title="Account">
+        <menu>
+            <item
+                android:id="@+id/nav_logout"
+                android:icon="@drawable/ic_logout"
+                android:title="Logout" />
+        </menu>
+    </item>
+</menu>

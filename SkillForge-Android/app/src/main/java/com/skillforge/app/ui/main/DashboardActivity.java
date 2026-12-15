@@ -2,12 +2,19 @@ package com.skillforge.app.ui.main;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.annotation.StringRes;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
 
-import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.tabs.TabLayoutMediator;
 import com.skillforge.app.R;
 import com.skillforge.app.data.SessionManager;
 import com.skillforge.app.data.User;
@@ -17,67 +24,158 @@ import com.skillforge.app.ui.career.CareersActivity;
 import com.skillforge.app.ui.goals.WeeklyGoalsActivity;
 import com.skillforge.app.ui.progress.ProgressActivity;
 
-import java.util.Calendar;
-
-/** Screen 6: main modules shown as cards in a GridLayout, each with an icon and text. */
 public class DashboardActivity extends AppCompatActivity {
 
     private ActivityDashboardBinding binding;
+    private SessionManager sessionManager;
+    private DashboardPagerAdapter pagerAdapter;
+    private ActionBarDrawerToggle drawerToggle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        SessionManager sessionManager = new SessionManager(this);
+        sessionManager = new SessionManager(this);
         User user = sessionManager.getUser();
         if (user == null) {
-            // Not logged in (e.g. session cleared): go back to Login
-            Intent intent = new Intent(this, LoginActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
+            performLogout();
             return;
         }
 
         binding = ActivityDashboardBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        binding.greetingText.setText(greetingForNow());
-        binding.userNameText.setText(user.getName());
-        binding.avatarText.setText(user.getInitial());
-        binding.avatarText.setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
+        setSupportActionBar(binding.toolbar);
 
-        // Phase 1 modules: screens are built feature by feature, so for now each card
-        // gives feedback instead of pretending to be finished.
-        binding.cardCareer.setOnClickListener(v ->
-                startActivity(new Intent(this, CareersActivity.class)));
-        binding.cardTree.setOnClickListener(v ->
-                startActivity(new Intent(this, CareersActivity.class)));
-        binding.cardResources.setOnClickListener(v ->
-                startActivity(new Intent(this, CareersActivity.class)));
-        binding.cardProgress.setOnClickListener(v ->
-                startActivity(new Intent(this, ProgressActivity.class)));
-        binding.cardGoals.setOnClickListener(v ->
-                startActivity(new Intent(this, WeeklyGoalsActivity.class)));
-        setupModule(binding.cardProjects, R.string.module_projects);
+        setupDrawer(user);
+        setupTabs();
     }
 
-    private void setupModule(View card, @StringRes final int titleRes) {
-        card.setOnClickListener(v -> Snackbar.make(
-                binding.getRoot(),
-                getString(R.string.module_coming_soon, getString(titleRes)),
-                Snackbar.LENGTH_SHORT).show());
-    }
+    private void setupDrawer(User user) {
+        drawerToggle = new ActionBarDrawerToggle(
+                this,
+                binding.drawerLayout,
+                binding.toolbar,
+                R.string.cd_profile,
+                R.string.cd_profile
+        );
+        binding.drawerLayout.addDrawerListener(drawerToggle);
+        drawerToggle.syncState();
 
-    @StringRes
-    private int greetingForNow() {
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        if (hour < 12) {
-            return R.string.greeting_morning;
-        } else if (hour < 18) {
-            return R.string.greeting_afternoon;
+        View headerView = binding.navigationView.getHeaderView(0);
+        if (headerView != null) {
+            TextView nameText = headerView.findViewById(R.id.navHeaderName);
+            TextView emailText = headerView.findViewById(R.id.navHeaderEmail);
+            TextView avatarText = headerView.findViewById(R.id.navHeaderAvatar);
+
+            if (nameText != null) nameText.setText(user.getName());
+            if (emailText != null) emailText.setText(user.getEmail());
+            if (avatarText != null) avatarText.setText(user.getInitial());
         }
-        return R.string.greeting_evening;
+
+        binding.navigationView.setNavigationItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            binding.drawerLayout.closeDrawer(GravityCompat.START);
+
+            if (itemId == R.id.nav_dashboard) {
+                binding.viewPager.setCurrentItem(0, true);
+                return true;
+            } else if (itemId == R.id.nav_careers) {
+                binding.viewPager.setCurrentItem(1, true);
+                return true;
+            } else if (itemId == R.id.nav_progress) {
+                binding.viewPager.setCurrentItem(2, true);
+                return true;
+            } else if (itemId == R.id.nav_weekly_goals) {
+                startActivity(new Intent(this, WeeklyGoalsActivity.class));
+                return true;
+            } else if (itemId == R.id.nav_profile) {
+                startActivity(new Intent(this, ProfileActivity.class));
+                return true;
+            } else if (itemId == R.id.nav_logout) {
+                confirmLogout();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private void setupTabs() {
+        pagerAdapter = new DashboardPagerAdapter(this);
+        binding.viewPager.setAdapter(pagerAdapter);
+
+        new TabLayoutMediator(binding.tabLayout, binding.viewPager, (tab, position) -> {
+            switch (position) {
+                case 0:
+                    tab.setText("Overview");
+                    tab.setIcon(R.drawable.ic_logo_mark);
+                    break;
+                case 1:
+                    tab.setText("Careers");
+                    tab.setIcon(R.drawable.ic_module_career);
+                    break;
+                case 2:
+                    tab.setText("Progress");
+                    tab.setIcon(R.drawable.ic_module_progress);
+                    break;
+            }
+        }).attach();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.options_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (drawerToggle.onOptionsItemSelected(item)) {
+            return true;
+        }
+
+        int itemId = item.getItemId();
+        if (itemId == R.id.action_refresh) {
+            int currentTab = binding.viewPager.getCurrentItem();
+            pagerAdapter.reloadTabContent(currentTab);
+            Toast.makeText(this, "Refreshed current view", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (itemId == R.id.action_profile) {
+            startActivity(new Intent(this, ProfileActivity.class));
+            return true;
+        } else if (itemId == R.id.action_settings) {
+            showSettingsDialog();
+            return true;
+        } else if (itemId == R.id.action_logout) {
+            confirmLogout();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void showSettingsDialog() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("SkillForge Settings")
+                .setMessage("Application Version: 1.0.0 (Assignment 3)\nAPI Backend: FastAPI + PostgreSQL\nTarget SDK: 34\nSession: Active (" + (sessionManager.getUser() != null ? sessionManager.getUser().getEmail() : "Guest") + ")")
+                .setPositiveButton("OK", null)
+                .show();
+    }
+
+    private void confirmLogout() {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Logout")
+                .setMessage("Are you sure you want to log out of SkillForge?")
+                .setPositiveButton("Logout", (dialog, which) -> performLogout())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void performLogout() {
+        sessionManager.clearSession();
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_context_view_details"
+        android:title="View Details" />
+    <item
+        android:id="@+id/action_context_edit"
+        android:title="Edit Goal" />
+    <item
+        android:id="@+id/action_context_delete"
+        android:title="Delete Goal" />
+</menu>

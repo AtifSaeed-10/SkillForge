@@ -1,6 +1,7 @@
 package com.skillforge.app.data;
 
 import android.content.Context;
+import android.util.Log;
 
 import com.skillforge.app.models.AuthResponse;
 import com.skillforge.app.models.ForgotPasswordRequest;
@@ -78,6 +79,7 @@ public class RemoteAuthRepository implements AuthRepository {
 
             @Override
             public void onFailure(Call<AuthResponse> call, Throwable t) {
+                Log.e("SkillForge_Auth", "Login network failure for " + call.request().url(), t);
                 callback.onError("Network error: " + t.getLocalizedMessage());
             }
         });

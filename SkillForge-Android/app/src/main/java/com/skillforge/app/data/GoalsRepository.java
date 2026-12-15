@@ -5,6 +5,7 @@ import android.content.Context;
 import com.skillforge.app.models.GoalCreateDto;
 import com.skillforge.app.models.GoalDto;
 import com.skillforge.app.models.GoalUpdateDto;
+import com.skillforge.app.models.MessageResponse;
 import com.skillforge.app.network.ApiService;
 import com.skillforge.app.network.RetrofitClient;
 
@@ -100,6 +101,24 @@ public class GoalsRepository {
 
             @Override
             public void onFailure(Call<GoalDto> call, Throwable t) {
+                callback.onError("Network error: " + t.getLocalizedMessage());
+            }
+        });
+    }
+
+    public void deleteGoal(long goalId, final ApiCallback<Boolean> callback) {
+        apiService.deleteGoal(goalId).enqueue(new Callback<MessageResponse>() {
+            @Override
+            public void onResponse(Call<MessageResponse> call, Response<MessageResponse> response) {
+                if (response.isSuccessful()) {
+                    callback.onSuccess(true);
+                } else {
+                    callback.onError(parseErrorMessage(response, "Failed to delete goal."));
+                }
+            }
+
+            @Override
+            public void onFailure(Call<MessageResponse> call, Throwable t) {
                 callback.onError("Network error: " + t.getLocalizedMessage());
             }
         });

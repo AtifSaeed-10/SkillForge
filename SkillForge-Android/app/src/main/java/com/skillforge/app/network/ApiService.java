@@ -29,6 +29,7 @@ import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
@@ -129,4 +130,7 @@ public interface ApiService {
             @Path("id") long goalId,
             @Body GoalUpdateDto body
     );
+
+    @DELETE("users/me/goals/{id}")
+    Call<MessageResponse> deleteGoal(@Path("id") long goalId);
 }

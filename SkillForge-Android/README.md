@@ -2,79 +2,113 @@
 
 > **Build your skills. Grow your path.**
 
-SkillForge turns a student's career goal into a structured, interactive skill-tree roadmap.
-This repository contains the **Android app (Java + XML)**. This milestone implements the
-common application screens with **simulated, on-device authentication** (no backend required).
-The FastAPI + PostgreSQL backend lives in a separate project (`SkillForge-Backend`).
+SkillForge is a career roadmap and skill development Android application that turns a student's career goal into a structured, interactive skill-tree roadmap.
 
-## Implemented features
+This repository contains the **Android app (Java 11 + XML Layouts + ViewBinding)** integrated with the FastAPI + PostgreSQL backend.
 
-| # | Screen | What it does |
-|---|--------|--------------|
-| 1 | **Splash** | Logo + app name, animated; routes to Dashboard if a session exists, otherwise Login |
-| 2 | **Login** | Email/username + password, Login, Register and Forgot Password; shows a loading state |
-| 3 | **Register** | Name, email, password, confirm password with validation; creates a local account |
-| 4 | **Forgot Password** | Accepts an email, simulates sending a reset link (dialog) |
-| 5 | **Reset Password** | New password + confirm password with validation, then back to Login |
-| 6 | **Dashboard** | Six module cards (icon + text) in a `GridLayout`; greeting by time of day |
-| 7 | **Profile** | User info, dark-mode switch, Logout (with confirmation) |
+---
 
-### Navigation flow (explicit Intents)
+## 🌟 Implemented Application Modules & Assignment 3 Features
 
+### 1. Authentication & Session Management
+- **Splash Screen (`SplashActivity`):** Checks session state and routes to Dashboard or Login.
+- **Login (`LoginActivity`):** Supports JWT authentication via FastAPI backend with local fallback.
+- **Register (`RegisterActivity`):** Account creation with complete input validation.
+- **Forgot Password (`ForgotPasswordActivity`):** Password reset request flow.
+- **Reset Password (`ResetPasswordActivity`):** Password update with validation.
+
+### 2. Main Dashboard with Tab Navigation & Navigation Drawer (Assignment 3)
+- **Material Navigation Drawer:**
+  - Integrated using `DrawerLayout` and `NavigationView`.
+  - Custom header (`nav_header_main.xml`) with user avatar initials, full name, and email.
+  - Quick navigation menu to Overview, Careers & Roadmaps, Progress, Weekly Goals, Profile, and Logout.
+  - Hamburger menu icon toggle via `ActionBarDrawerToggle`.
+- **Tab Navigation (`TabLayout` + `ViewPager2`):**
+  - **Overview Tab (`OverviewFragment`):** Greeting banner, quick module cards (Careers, Skill Tree, Resources, Progress, Weekly Goals, Projects).
+  - **Careers Tab (`CareersFragment`):** Interactive career catalog filtered by difficulty level (Beginner, Intermediate, All).
+  - **Progress Tab (`ProgressFragment`):** Overall enrolled roadmaps count, completion percentage, and enrolled roadmap progress cards.
+
+### 3. Navigation Options Menu (Assignment 3)
+- Hosted in `DashboardActivity` toolbar (`res/menu/options_menu.xml`).
+- **Refresh:** Reloads the active tab content dynamically.
+- **My Profile:** Navigates directly to `ProfileActivity`.
+- **Settings:** Opens a dialog displaying app information, SDK details, and active user session.
+- **Logout:** Clears the session and returns to `LoginActivity` with stack clearing flags (`FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`).
+
+### 4. Context Menu & Popup Menu (Assignment 3)
+- **Context Menu (`registerForContextMenu`):**
+  - Implemented in `WeeklyGoalsActivity` on long-pressing any weekly goal card (`res/menu/goal_context_menu.xml`).
+  - Actions: *View Details* (dialog summary), *Edit Goal* (update target hours), *Delete Goal* (destructive confirmation & API deletion).
+- **Popup Menu (`PopupMenu`):**
+  - Implemented on the three-dot overflow icon (`btnOverflow`) of individual goal items (`res/menu/goal_item_popup_menu.xml`).
+  - Actions: *View Details*, *Edit Goal Target*, *Delete Goal*.
+  - Fully independent execution from the Context Menu mechanism.
+
+### 5. Career Tracks, Skill Trees & Progress
+- **Careers Activity (`CareersActivity`):** Career path exploration powered by `CareerAdapter` and `RoadmapAdapter`.
+- **Roadmap Tree (`RoadmapTreeActivity`):** Visual skill tree layout using `TreeNodeAdapter`.
+- **Node Details (`NodeDetailActivity`):** View prerequisite nodes, resource links (`ResourceAdapter`), and update node completion state (`NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`).
+- **Weekly Goals (`WeeklyGoalsActivity`):** Complete weekly study goals management powered by `GoalAdapter`.
+
+---
+
+## 🏗️ Technical Architecture & Stack
+
+- **Language:** Java 11
+- **UI Framework:** Android XML Layouts, Material Design 3, ViewBinding
+- **Navigation:** ViewPager2, TabLayout, DrawerLayout, Explicit Intents
+- **Networking:** Retrofit 2, GsonConverterFactory, OkHttp Logging Interceptor
+- **Authentication Header:** Custom `AuthInterceptor` adding `Authorization: Bearer <jwt_token>`
+- **Database & Backend:** FastAPI + PostgreSQL REST APIs
+
+---
+
+## 📁 Project Structure
+
+```text
+com.skillforge.app/
+├── SkillForgeApp.java           // Application entry & theme initialization
+├── data/                        // Repositories & Data Sources
+│   ├── AuthRepository.java
+│   ├── LocalAuthRepository.java
+│   ├── RemoteAuthRepository.java
+│   ├── CatalogueRepository.java
+│   ├── GoalsRepository.java
+│   ├── ProgressRepository.java
+│   ├── SessionManager.java
+│   └── User.java
+├── models/                      // Data Transfer Objects (DTOs)
+│   ├── AuthResponse.java, CareerDto.java, GoalDto.java, ...
+├── network/                     // Retrofit REST API Client
+│   ├── ApiConfig.java, ApiService.java, AuthInterceptor.java, RetrofitClient.java
+├── ui/                          // UI Features & Screens
+│   ├── auth/                    // LoginActivity, RegisterActivity, ForgotPasswordActivity, ResetPasswordActivity
+│   ├── career/                  // CareersActivity, CareerAdapter, RoadmapAdapter
+│   ├── goals/                   // WeeklyGoalsActivity, GoalAdapter
+│   ├── main/                    // DashboardActivity, ProfileActivity, DashboardPagerAdapter
+│   │   └── fragments/           // OverviewFragment, CareersFragment, ProgressFragment
+│   ├── progress/                // ProgressActivity, ProgressAdapter
+│   ├── splash/                  // SplashActivity
+│   └── tree/                    // RoadmapTreeActivity, NodeDetailActivity, TreeNodeAdapter, ResourceAdapter
+└── util/                        // PasswordHasher, UiUtils, Validators
 ```
-Splash ──► Login ──► Dashboard ──► Profile ──► (Logout) ──► Login
-              │
-              ├──► Register ──(success)──► Login (email pre-filled)
-              │
-              └──► Forgot Password ──► Reset Password ──(success)──► Login
-```
 
-Back stacks are managed with `FLAG_ACTIVITY_CLEAR_TASK` / `CLEAR_TOP`, so pressing *Back* on the
-Dashboard never returns to Login, and logging out never returns to the Dashboard.
+---
 
-### Demo account
-`student@skillforge.com` / `Skill@123` (username: `student`). New accounts can be registered;
-they are stored on the device with **salted SHA-256 hashed** passwords (never plain text).
+## 🚀 How to Run & Build
 
-## Technical requirements checklist
+1. Open **Android Studio** (2023.x or newer).
+2. Select **File > Open** and open `SkillForge-Android`.
+3. Let Gradle sync project dependencies.
+4. Make sure the FastAPI backend is running (default base URL: `http://10.0.2.2:8000/` for emulator or custom host URL in `ApiConfig.java`).
+5. Run the app on an Android Emulator or Physical Device (`minSdk 24`, `targetSdk 34`).
+6. Build debug APK directly via command line:
+   ```bash
+   gradlew.bat assembleDebug
+   ```
 
-- **Layouts:** `ConstraintLayout` (Splash, Forgot Password, Dashboard root, Profile),
-  `LinearLayout` (Login, Register, Reset Password, header/banner), `GridLayout` (Dashboard cards)
-- **Resources:** `strings.xml` (all text), `colors.xml`, `dimens.xml`, `styles.xml`, `themes.xml`
-- **Alternative resources:** `values-night/` (dark colours and theme), `values-sw600dp/` (tablet dimensions)
-- **Input controls:** `textEmailAddress`, `textPersonName`, `textPassword` (with show/hide toggle) in Material `TextInputLayout`s
-- **Validation:** `util/Validators.java` (name, email, username, password strength, confirm match)
-- **Navigation:** explicit `Intent`s between 7 Activities
-- **Consistent UI:** Material 3 theme, shared styles for text, buttons, inputs and cards
+---
 
-## Project structure
+## 👤 Repository & License
 
-```
-app/src/main/java/com/skillforge/app/
-├── SkillForgeApp.java            applies the saved light/dark theme at start-up
-├── data/                         User, SessionManager, AuthRepository (interface), LocalAuthRepository
-├── util/                         Validators, PasswordHasher, UiUtils
-└── ui/
-    ├── splash/SplashActivity
-    ├── auth/  LoginActivity, RegisterActivity, ForgotPasswordActivity, ResetPasswordActivity
-    └── main/  DashboardActivity, ProfileActivity
-```
-
-`AuthRepository` is an interface. The activities only talk to the interface, so the local
-implementation can later be swapped for a Retrofit implementation that calls the FastAPI backend
-without touching any screen code.
-
-## How to run
-
-1. Open **Android Studio** > *File > Open* > select this `SkillForge-Android` folder.
-2. Let Gradle sync (needs internet the first time).
-3. Select an emulator (API 24+) or a physical device and press **Run**.
-
-Tech: Java 11, XML, ViewBinding, Material Components 1.12, AndroidX AppCompat, ConstraintLayout.
-`minSdk 24`, `targetSdk 34`.
-
-## Roadmap
-
-- **Phase 1 (next):** connect to FastAPI (Retrofit), career selection, roadmap skill tree (RecyclerView), skill details, progress tracking
-- **Phase 2:** weekly goals, study sessions, project tracker, analytics
-- **Phase 3:** AI suggestions, assessments, GitHub integration
+- **GitHub Repository:** [https://github.com/AtifSaeed-10/SkillForge](https://github.com/AtifSaeed-10/SkillForge)
